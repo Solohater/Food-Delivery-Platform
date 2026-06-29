@@ -1,0 +1,34 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: food-delivery-postgres
+    environment:
+      POSTGRES_USER: food_delivery
+      POSTGRES_PASSWORD: food_delivery_pass
+      POSTGRES_DB: food_delivery
+      POSTGRES_HOST_AUTH_METHOD: trust
+    ports:
+      - "5433:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  redis:
+    image: redis:7-alpine
+    container_name: food-delivery-redis
+    ports:
+      - "6379:6379"
+
+  rabbitmq:
+    image: rabbitmq:4-management
+    container_name: food-delivery-rabbitmq
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    environment:
+      RABBITMQ_DEFAULT_USER: food_delivery
+      RABBITMQ_DEFAULT_PASS: food_delivery_pass
+
+volumes:
+  postgres_data:
