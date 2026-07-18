@@ -13,7 +13,7 @@
     "test:user": "jest --config apps/user/jest.config.js",
     "test:order": "jest --config apps/order/jest.config.js",
     "test:notification": "jest --config apps/notification/jest.config.js",
-    "dev": "concurrently -n auth,user,order,notif -c blue,green,yellow,magenta \"npm run start:dev auth\" \"npm run start:dev user\" \"npm run start:dev order\" \"npm run start:dev notification\""
+    "dev": "concurrently -n auth,user,order,notif,rstrnt,menu,pay,del,gw -c blue,green,yellow,magenta,cyan,red,white,blue.bold,green.bold \"npm run start:dev auth\" \"npm run start:dev user\" \"npm run start:dev order\" \"npm run start:dev notification\" \"npm run start:dev restaurant\" \"npm run start:dev menu\" \"npm run start:dev payment\" \"npm run start:dev delivery\" \"npm run start:dev gateway\""
   },
   "dependencies": {
     "@nestjs/axios": "^4.0.0",
@@ -22,6 +22,7 @@
     "@nestjs/core": "^10.0.0",
     "@nestjs/jwt": "^10.0.0",
     "@nestjs/microservices": "^10.0.0",
+    "@nestjs/mongoose": "^11.0.4",
     "@nestjs/passport": "^10.0.0",
     "@nestjs/platform-express": "^10.0.0",
     "@nestjs/throttler": "^5.0.0",
@@ -33,6 +34,7 @@
     "class-transformer": "^0.5.1",
     "class-validator": "^0.14.0",
     "ioredis": "^5.4.0",
+    "mongoose": "^9.7.3",
     "passport": "^0.7.0",
     "passport-jwt": "^4.0.0",
     "pg": "^8.12.0",

@@ -10,4 +10,24 @@ export class NotificationController {
   handleOrderCreated(@Payload() data: any) {
     this.notificationService.sendOrderConfirmation(data);
   }
+
+  @EventPattern('payment.processed')
+  handlePaymentProcessed(@Payload() data: any) {
+    this.notificationService.sendPaymentNotification(data);
+  }
+
+  @EventPattern('payment.refunded')
+  handlePaymentRefunded(@Payload() data: any) {
+    this.notificationService.sendRefundNotification(data);
+  }
+
+  @EventPattern('delivery.assigned')
+  handleDeliveryAssigned(@Payload() data: any) {
+    this.notificationService.sendDeliveryNotification(data);
+  }
+
+  @EventPattern('order.delivered')
+  handleOrderDelivered(@Payload() data: any) {
+    this.notificationService.sendOrderDeliveredNotification(data);
+  }
 }

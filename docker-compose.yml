@@ -30,5 +30,14 @@ services:
       RABBITMQ_DEFAULT_USER: food_delivery
       RABBITMQ_DEFAULT_PASS: food_delivery_pass
 
+  mongodb:
+    image: mongo:7
+    container_name: food-delivery-mongodb
+    ports:
+      - "27018:27017"
+    volumes:
+      - mongodb_data:/data/db
+
 volumes:
   postgres_data:
+  mongodb_data:

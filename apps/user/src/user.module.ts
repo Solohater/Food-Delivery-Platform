@@ -3,17 +3,28 @@ import { ConfigModule, ConfigService } from '@nestjs/config';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { ThrottlerModule, ThrottlerGuard } from '@nestjs/throttler';
 import { APP_GUARD } from '@nestjs/core';
+import { PassportModule } from '@nestjs/passport';
+import { JwtModule } from '@nestjs/jwt';
 import Redis from 'ioredis';
 import { UserController } from './user.controller';
 import { UserService } from './user.service';
 import { UserProfile } from './user-profile.entity';
 import { Address } from './address.entity';
+import { JwtStrategy } from '@libs/common';
 
 @Global()
 @Module({
   imports: [
     ConfigModule.forRoot({ isGlobal: true }),
     ThrottlerModule.forRoot([{ ttl: 60000, limit: 100 }]),
+    PassportModule,
+    JwtModule.registerAsync({
+      useFactory: (config: ConfigService) => ({
+        secret: config.get('JWT_SECRET', 'super-secret-key'),
+        signOptions: { expiresIn: '1d' },
+      }),
+      inject: [ConfigService],
+    }),
     TypeOrmModule.forRootAsync({
       useFactory: (config: ConfigService) => ({
         type: 'postgres',
@@ -32,6 +43,7 @@ import { Address } from './address.entity';
   controllers: [UserController],
   providers: [
     UserService,
+    JwtStrategy,
     { provide: APP_GUARD, useClass: ThrottlerGuard },
     {
       provide: 'REDIS_CLIENT',
