@@ -30,8 +30,9 @@ export default function CheckoutPage() {
     setSubmitting(true)
     try {
       const order = await orders.create({
+        userId: user!.id,
         restaurantId,
-        items: items.map(i => ({ menuItemId: i.menuItemId, name: i.name, quantity: i.quantity, price: i.price })),
+        items: items.map(i => ({ menuItemId: String(i.menuItemId), name: i.name, quantity: i.quantity, price: i.price })),
         deliveryAddress: { street, city, zip },
       })
 

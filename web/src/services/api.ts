@@ -45,8 +45,9 @@ export const menu = {
 }
 
 export interface CreateOrderDto {
+  userId: number
   restaurantId: number
-  items: { menuItemId: number; name: string; quantity: number; price: number }[]
+  items: { menuItemId: string; name: string; quantity: number; price: number }[]
   deliveryAddress: { street: string; city: string; zip: string }
 }
 

@@ -6,8 +6,8 @@ export class OrderItem {
   @PrimaryGeneratedColumn()
   id: number;
 
-  @Column()
-  menuItemId: number;
+  @Column({ type: 'varchar' })
+  menuItemId: string;
 
   @Column()
   name: string;

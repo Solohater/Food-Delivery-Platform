@@ -2,8 +2,8 @@ import { IsArray, IsNumber, IsString, Min, ValidateNested } from 'class-validato
 import { Type } from 'class-transformer';
 
 class CreateOrderItemDto {
-  @IsNumber()
-  menuItemId: number;
+  @IsString()
+  menuItemId: string;
 
   @IsString()
   name: string;
